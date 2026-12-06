@@ -70,3 +70,11 @@ git push origin v0.1.0
 
 - Visual / render layer only — see `engine/REQUIREMENTS.md`.
 - Ultima Online art formats and Faerham client files are third-party content; redistribute only if you have the rights to do so.
+
+## CI note
+
+Release/CI workflow files live in the full tree (`render/herald-v2-streaming`). To push `.github/workflows` to GitHub, the `gh` token needs the `workflow` scope:
+
+```bash
+gh auth refresh -h github.com -s repo,workflow
+```

@@ -1,0 +1,13 @@
+[package]
+name = "herald-engine"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+uo-assets = { path = "../uo-assets" }
+anyhow.workspace = true
+bytemuck.workspace = true
+glam.workspace = true
+naga.workspace = true
+png.workspace = true
+sdl3-sys.workspace = true

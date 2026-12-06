@@ -1,0 +1,46 @@
+# Build output (the .NET SDK in .tools keeps its own bin/obj-like folders)
+/mac/**/bin/
+/mac/**/obj/
+__pycache__/
+*.pyc
+
+# Patcher download state
+remote/
+online/download.log
+online/remainder.curl
+
+# Installed clients: character profiles, runtime reports and logs stay local
+mac/lib/
+mac/*/Data/Profiles/
+mac/*/Logs/
+mac/faerham/Data/*.txt
+mac/faerham/Data/menu-lang-error.txt
+
+# Logs, crash dumps and backups
+*.log
+mono_crash.*.json
+*.bak
+*.bak-*
+*.old
+*.backup[0-9]
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Rust engine build output
+/engine/target/
+/engine/out/
+/engine/*.png
+/engine/courtyard_probe.png
+/engine/mapdump.png
+
+# Local derived tile dumps / probe shots (regenerable)
+/derived/
+
+# Runtime player prefs under the bundled client
+online/**/Data/herald-player.txt
+online/**/Data/Profiles/
+online/**/Logs/

@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["uo-assets", "herald-engine"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+
+[workspace.dependencies]
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+memmap2 = "0.9"
+png = "0.18"
+glam = { version = "0.34", features = ["bytemuck"] }
+naga = { version = "30", features = ["wgsl-in", "msl-out", "spv-out"] }
+sdl3-sys = "0.7"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+debug = 1

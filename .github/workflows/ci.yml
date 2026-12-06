@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master, "render/**"]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            sdl: brew
+          - os: ubuntu-latest
+            sdl: apt
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Install SDL3 (macOS)
+        if: matrix.sdl == 'brew'
+        run: brew install sdl3
+
+      - name: Install SDL3 (Ubuntu)
+        if: matrix.sdl == 'apt'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl3-dev || {
+            echo "libsdl3-dev missing — building SDL3 from source"
+            sudo apt-get install -y cmake ninja-build libasound2-dev libpulse-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxinerama-dev libwayland-dev libdbus-1-dev
+            git clone --depth 1 --branch release-3.2.10 https://github.com/libsdl-org/SDL.git /tmp/SDL
+            cmake -S /tmp/SDL -B /tmp/SDL/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+            cmake --build /tmp/SDL/build
+            sudo cmake --install /tmp/SDL/build
+          }
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build herald-engine
+        working-directory: engine
+        run: cargo build --release -p herald-engine
+
+      - name: Unit tests (uo-assets / herald)
+        working-directory: engine
+        run: cargo test -p uo-assets --lib -- --nocapture
+        env:
+          UO_DIR: ${{ github.workspace }}/online/fc/Faerham Citadel

@@ -1,0 +1,9 @@
+[package]
+name = "uo-assets"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+flate2 = "1"
+memmap2.workspace = true

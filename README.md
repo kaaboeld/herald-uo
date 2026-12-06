@@ -1,80 +1,56 @@
-# Herald — Faerham / Ultima Online remake viewer
+# Herald — Faerham / Ultima Online client + GPU visual layer
 
-Turnkey Rust GPU viewer (`herald-engine`) plus the Faerham Citadel client data tree used for art, maps, and animations.
+**Playable client** = ClassicUO (login, shard, characters, gameplay).  
+**Herald** = new GPU world renderer (and an offline map viewer for R&D).  
+See [`CLIENT.md`](CLIENT.md) and [`engine/REQUIREMENTS.md`](engine/REQUIREMENTS.md).
 
-## Requirements
+## Full client (login / shard / play)
 
-- **Git** + **[Git LFS](https://git-lfs.com)** (client data is stored in LFS)
-- **Rust** (stable, edition 2024 — use a current rustup toolchain)
-- **SDL3** development libraries
-  - macOS: `brew install sdl3`
-  - Ubuntu/Debian: `sudo apt install libsdl3-dev` (or build SDL3 from source if the distro package is missing)
-  - Windows: install [SDL3](https://github.com/libsdl-org/SDL/releases) and set `SDL3_DIR` / PATH as needed
-
-## Clone
+macOS (Rosetta on Apple Silicon):
 
 ```bash
-git clone https://github.com/kaaboeld/herald-uo.git uo
-cd uo
+./scripts/run-client.sh          # Faerham — play.uorealms.com:2593
+./scripts/run-client.sh pov      # Paths of Virtue — :2560
 ```
 
-### Client data (required)
+On the login screen, **ShardPicker** (`mac/login-lang`) lets you choose the shard or edit IP/port. Account registration is on the shard website (UORealms); character create is in-client after login.
 
-GitHub free LFS cannot host the ~3.5 GB Faerham client. Provide data via:
+First launch may run `mac/assemble.py` to build the ClassicUO module for that shard.
+
+## Offline GPU viewer (no network)
+
+Rust map viewer for lighting / water / seasons work — **not** a login client:
 
 ```bash
-export UO_DIR="/path/to/Faerham Citadel"   # folder with tiledata.mul
-# or follow online/fc/README.md to pull from the GitLab LFS mirror
+./scripts/bootstrap.sh    # once: LFS + SDL3 + build
+./scripts/run-viewer.sh   # Britain pier defaults
 ```
 
-## Build & run
-
-From the repo root:
+Needs Rust, SDL3 (`brew install sdl3`), and client data (`UO_DIR` or `online/fc/Faerham Citadel` via Git LFS / GitLab).
 
 ```bash
-./scripts/run-viewer.sh
-```
-
-Or manually:
-
-```bash
-cd engine
-cargo build --release -p herald-engine
+export UO_DIR="/path/to/Faerham Citadel"
+cd engine && cargo build --release -p herald-engine
 ./target/release/viewer 1480 1765 0 --play --live 0 --season 2 --hour 13
 ```
-
-Useful flags: `--play` (skip title), `--season 0..3`, `--hour 0..23`, `--shot out.png`, `--zoom 1.5`.
-
-Britain pier / coast defaults used in development: `1480 1765` map `0`. Classic Britain bench: `1444 1564`.
 
 ## Layout
 
 | Path | Purpose |
 |------|---------|
-| `engine/herald-engine` | SDL3 + Metal/GPU world viewer |
+| `mac/run`, `mac/*/ClassicUO` | Full client (login + game) |
+| `mac/login-lang` | Shard picker on login |
+| `mac/herald-render` | Herald world draw hooked into ClassicUO |
+| `engine/herald-engine` | Offline SDL3/Metal viewer + future visual host |
 | `engine/uo-assets` | MUL/UOP readers |
-| `online/fc/Faerham Citadel` | Client data (Git LFS) |
-| `scripts/` | Bootstrap / run helpers |
-| `.github/workflows/` | CI + tagged releases |
+| `online/fc/Faerham Citadel` | Client art/maps (LFS / local) |
+| `CLIENT.md` | Full-client architecture |
 
-## Releases
+## GitHub note
 
-Pushing a tag `v*` runs GitHub Actions: builds `viewer` and attaches it to the GitHub Release. Clone + `git lfs pull` still provides the full client data; the release binary is a convenience artifact.
-
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
+Free GitHub LFS cannot host the ~3.5 GB client tree. Code is on `github-public`; set `UO_DIR` or pull Faerham data from the GitLab LFS mirror — see `online/fc/README.md` when present.
 
 ## Notes
 
-- Visual / render layer only — see `engine/REQUIREMENTS.md`.
-- Ultima Online art formats and Faerham client files are third-party content; redistribute only if you have the rights to do so.
-
-## CI note
-
-Release/CI workflow files live in the full tree (`render/herald-v2-streaming`). To push `.github/workflows` to GitHub, the `gh` token needs the `workflow` scope:
-
-```bash
-gh auth refresh -h github.com -s repo,workflow
-```
+- Protocol and gameplay stay ClassicUO-compatible (visual upgrade only).
+- Ultima Online / Faerham art is third-party content; redistribute only if you have the rights.

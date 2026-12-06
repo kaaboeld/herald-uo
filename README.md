@@ -9,13 +9,15 @@ See [`CLIENT.md`](CLIENT.md) and [`engine/REQUIREMENTS.md`](engine/REQUIREMENTS.
 macOS (Rosetta on Apple Silicon):
 
 ```bash
-./scripts/run-client.sh          # Faerham — play.uorealms.com:2593
-./scripts/run-client.sh pov      # Paths of Virtue — :2560
+./scripts/run-client.sh                # Faerham + Herald world render
+./scripts/run-client.sh pov            # Paths of Virtue + Herald
+./scripts/run-client.sh faerham --no-herald   # ClassicUO only
 ```
 
-On the login screen, **ShardPicker** (`mac/login-lang`) lets you choose the shard or edit IP/port. Account registration is on the shard website (UORealms); character create is in-client after login.
+Flow: assemble ClassicUO → build/patch **HeraldRender** into the world draw path → launch.  
+Login screen **ShardPicker** chooses shard / IP:port. Registration is on the shard site (UORealms); character create is in-client after login.
 
-First launch may run `mac/assemble.py` to build the ClassicUO module for that shard.
+In game: **Shift+Cmd+R** toggle Herald/old world render, **Shift+Cmd+L** relief lighting (`Data/herald.ini`).
 
 ## Offline GPU viewer (no network)
 

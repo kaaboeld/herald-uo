@@ -41,8 +41,11 @@ Account **registration** for Faerham / PoV is on the shard website (UORealms), n
 
 ## Roadmap
 
-1. **Ship ClassicUO as the client entry** — `scripts/run-client.sh`, docs, shard JSON.
-2. **Keep / revive `mac/herald-render`** so in-game world uses Herald visuals while login stays ClassicUO.
+1. **Ship ClassicUO as the client entry** — `scripts/run-client.sh`, docs, shard JSON. ✅
+2. **Apply `mac/herald-render`** on launch so in-game world uses Herald visuals; login stays ClassicUO. ✅  
+   - `./scripts/run-client.sh` → assemble + `mac/herald-render/apply.sh` + launch  
+   - `./scripts/run-client.sh faerham --no-herald` → ClassicUO without re-patch  
+   - In game: **Shift+Cmd+R** new/old render, **Shift+Cmd+L** relief; `Data/herald.ini`
 3. **Longer term (optional):** SDL title in Rust that only collects shard + credentials, then hands off to ClassicUO / a thin host — still no second protocol stack.
 
 ## Anti-path
